@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empresas Oriente Antioqueño</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2E7D32;
+            --primary-dark: #1B5E20;
+            --primary-light: #4CAF50;
+            --secondary: #1976D2;
+            --accent: #FF6F00;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #2E7D32 0%, #1976D2 100%);
+            --gradient-alt: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --glass: rgba(255, 255, 255, 0.85);
+            --glass-dark: rgba(255, 255, 255, 0.95);
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.2);
+            --shadow-glow: 0 0 30px rgba(46, 125, 50, 0.3);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 50%, #f0f4f8 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 15% 85%, rgba(46, 125, 50, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 85% 15%, rgba(25, 118, 210, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(255, 111, 0, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(46, 125, 50, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(46, 125, 50, 0.02) 1px, transparent 1px);
+            background-size: 100px 100px;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--glass-dark);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            padding: 1rem 3rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 0.8rem 3rem;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+            background-size: 200% 200%;
+            letter-spacing: -0.5px;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-login {
+            background: var(--gradient);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-login::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-login:hover::before {
+            left: 100%;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(46, 125, 50, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 100px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%232E7D32" fill-opacity="0.08" d="M0,160L48,176C96,192,192,224,288,224C384,224,480,192,576,165.3C672,139,768,117,864,128C960,139,1056,181,1152,197.3C1248,213,1344,203,1392,197.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: bottom;
+            opacity: 0.6;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(46, 125, 50, 0.1) 0%, transparent 50%);
+            animation: pulse 10s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(2deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 1000px;
+            padding: 3rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            background-size: 200% 200%;
+            animation: fadeInUp 1.2s cubic-bezier(0.4, 0, 0.2, 1), gradientShift 4s ease infinite;
+            line-height: 1.1;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 3rem;
+            line-height: 1.9;
+            animation: fadeInUp 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.3s backwards;
+            font-weight: 400;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: fadeInUp 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.6s backwards;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(46, 125, 50, 0.35);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(46, 125, 50, 0.45);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            padding: 1.2rem 3rem;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--gradient);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+
+        .btn-secondary:hover::before {
+            width: 100%;
+        }
+
+        .btn-secondary:hover {
+            color: white;
+            transform: translateY(-4px) scale(1.02);
+            border-color: transparent;
+            box-shadow: 0 12px 35px rgba(46, 125, 50, 0.35);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections */
+        .section {
+            padding: 8rem 3rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 4rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 4s ease infinite;
+            letter-spacing: -1px;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--glass-dark);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(46, 125, 50, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--shadow-hover), var(--shadow-glow);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 30px rgba(46, 125, 50, 0.4);
+        }
+
+        .card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 550px;
+            margin: 0 auto;
+            background: var(--glass-dark);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 3.5rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Poppins', sans-serif;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Stats Section */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: var(--glass-dark);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(46, 125, 50, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: var(--shadow-hover), var(--shadow-glow);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 4s ease infinite;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--glass-dark);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            padding: 3.5rem;
+            border-radius: 24px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+        }
+
+        .modal-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 4px;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-60px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .modal-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-close {
+            background: rgba(0, 0, 0, 0.05);
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            color: var(--primary);
+            transform: rotate(90deg) scale(1.1);
+            background: rgba(46, 125, 50, 0.1);
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            padding-top: 100px;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .sidebar {
+            background: var(--glass);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            text-decoration: none;
+            color: var(--dark);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            gap: 1rem;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .main-content {
+            background: var(--glass);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Notifications */
+        .notification-badge {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .notification-badge:hover {
+            transform: scale(1.1);
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--gradient);
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .navbar {
+                padding: 1rem 1.5rem;
+            }
+
+            .section {
+                padding: 6rem 1.5rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 3rem;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(46, 125, 50, 0.1);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+            box-shadow: 0 0 20px rgba(46, 125, 50, 0.3);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Hide sections by default */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">🏔️ Empresas Oriente</div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('home')">Inicio</a></li>
+                <li><a href="#" onclick="showSection('empresas')">Empresas</a></li>
+                <li><a href="#" onclick="showSection('geolocalizacion')">Geolocalización</a></li>
+                <li><a href="#" onclick="showSection('reportes')">Reportes</a></li>
+            </ul>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <div class="notification-badge" id="notificationBadge" style="display: none;">
+                    <span style="font-size: 1.5rem; cursor: pointer;" onclick="toggleNotifications()">🔔</span>
+                    <span class="notification-count" id="notificationCount">0</span>
+                </div>
+                <div id="notificationDropdown" style="display: none; position: absolute; top: 70px; right: 20px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); border-radius: 15px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); padding: 1rem; min-width: 300px; max-width: 400px; z-index: 10001; animation: slideDown 0.3s ease;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #e0e0e0;">
+                        <h4 style="margin: 0; color: var(--primary);">Notificaciones</h4>
+                        <button onclick="toggleNotifications()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+                    </div>
+                    <div id="notificationList" style="max-height: 300px; overflow-y: auto;">
+                        <p style="text-align: center; color: #666; padding: 1rem;">No tienes notificaciones</p>
+                    </div>
+                </div>
+                <button class="btn-login" id="loginBtn" onclick="showModal('loginModal')">Iniciar Sesión</button>
+                <div id="userMenu" style="display: none; align-items: center; gap: 1rem;">
+                    <span id="userName" style="font-weight: 600; color: var(--primary);"></span>
+                    <button class="btn-secondary" onclick="logout()" style="padding: 0.5rem 1rem; font-size: 0.9rem;">Cerrar Sesión</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero page-section active" id="home">
+        <div class="hero-content">
+            <h1>Descubre las Empresas del Oriente Antioqueño</h1>
+            <p>Plataforma integral para el registro, identificación y geolocalización de empresas en la región. Conecta con el tejido empresarial de una de las zonas más dinámicas de Colombia.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="showModal('registerModal')">Registrar Empresa</button>
+                <button class="btn-secondary" onclick="showSection('empresas')">Explorar Empresas</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section" id="stats">
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number" id="statEmpresas">150+</div>
+                <div class="stat-label">Empresas Registradas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10</div>
+                <div class="stat-label">Municipios</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10</div>
+                <div class="stat-label">Categorías</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Soporte</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+        <h2 class="section-title">¿Por qué elegirnos?</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">📍</div>
+                <h3>Geolocalización Precisa</h3>
+                <p>Encuentra empresas cercanas con nuestro sistema avanzado de geolocalización en tiempo real.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Reportes Detallados</h3>
+                <p>Accede a estadísticas y reportes completos sobre el tejido empresarial de la región.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔔</div>
+                <h3>Notificaciones en Tiempo Real</h3>
+                <p>Mantente informado sobre actualizaciones y novedades del sistema empresarial.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🏢</div>
+                <h3>Validación de Empresas</h3>
+                <p>Sistema de verificación para garantizar la calidad y legitimidad de las empresas registradas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Empresas Section -->
+    <section class="section page-section" id="empresas">
+        <h2 class="section-title">Empresas Registradas</h2>
+        <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+            <input type="text" placeholder="Buscar empresas..." style="padding: 1rem; border: 2px solid #e0e0e0; border-radius: 10px; flex: 1; min-width: 200px;">
+            <select style="padding: 1rem; border: 2px solid #e0e0e0; border-radius: 10px;">
+                <option>Todas las categorías</option>
+                <option>Turismo</option>
+                <option>Comercio</option>
+                <option>Gastronomía</option>
+                <option>Tecnología</option>
+            </select>
+            <select style="padding: 1rem; border: 2px solid #e0e0e0; border-radius: 10px;">
+                <option>Todos los municipios</option>
+                <option>Rionegro</option>
+                <option>Marinilla</option>
+                <option>Guarne</option>
+                <option>La Ceja</option>
+            </select>
+        </div>
+        <div class="cards-grid" id="empresasGrid">
+            <div class="card">
+                <div class="card-icon">🏪</div>
+                <h3>Empresa Ejemplo 1</h3>
+                <p><strong>Categoría:</strong> Turismo</p>
+                <p><strong>Municipio:</strong> Rionegro</p>
+                <p><strong>Estado:</strong> Aprobado ✅</p>
+                <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem; margin-top: 1rem;">Ver Detalles</button>
+            </div>
+            <div class="card">
+                <div class="card-icon">🏭</div>
+                <h3>Empresa Ejemplo 2</h3>
+                <p><strong>Categoría:</strong> Manufactura</p>
+                <p><strong>Municipio:</strong> Marinilla</p>
+                <p><strong>Estado:</strong> Aprobado ✅</p>
+                <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem; margin-top: 1rem;">Ver Detalles</button>
+            </div>
+            <div class="card">
+                <div class="card-icon">🍽️</div>
+                <h3>Empresa Ejemplo 3</h3>
+                <p><strong>Categoría:</strong> Gastronomía</p>
+                <p><strong>Municipio:</strong> La Ceja</p>
+                <p><strong>Estado:</strong> Pendiente ⏳</p>
+                <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem; margin-top: 1rem;">Ver Detalles</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Geolocalización Section -->
+    <section class="section page-section" id="geolocalizacion">
+        <h2 class="section-title">Empresas por Municipio</h2>
+        <div class="card" style="padding: 2rem;">
+            <div style="display: flex; gap: 1rem; margin-bottom: 2rem; align-items: center; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 250px;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--primary);">Selecciona Municipio</label>
+                    <select id="geoMunicipio" style="width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem; transition: all 0.3s; cursor: pointer;">
+                        <option value="">🌍 Todos los municipios</option>
+                        <option value="1">🏔️ Rionegro</option>
+                        <option value="2">🌸 Marinilla</option>
+                        <option value="3">🌿 Guarne</option>
+                        <option value="4">☕ La Ceja</option>
+                        <option value="5">🌲 El Retiro</option>
+                        <option value="6">🎭 El Carmen de Viboral</option>
+                        <option value="7">🏙️ Envigado</option>
+                        <option value="8">🌺 Sabaneta</option>
+                        <option value="9">🏠 Itagüí</option>
+                        <option value="10">🌆 Medellín</option>
+                    </select>
+                </div>
+                <button class="btn-primary" onclick="buscarPorMunicipio()" style="padding: 1rem 2rem; font-size: 1rem; border-radius: 10px; animation: pulse 2s ease-in-out infinite;">🔍 Buscar Empresas</button>
+            </div>
+            <div class="cards-grid" id="geoEmpresasGrid" style="min-height: 200px;">
+                <div style="text-align: center; color: #666; grid-column: 1 / -1; padding: 3rem;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🗺️</div>
+                    <p style="font-size: 1.2rem;">Selecciona un municipio para ver las empresas</p>
+                    <p style="font-size: 0.9rem; color: #999;">Explora el tejido empresarial del Oriente Antioqueño</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reportes Section -->
+    <section class="section page-section" id="reportes">
+        <h2 class="section-title">Reportes y Estadísticas</h2>
+        <div class="cards-grid">
+            <div class="card" style="padding: 2rem;">
+                <div class="card-icon">📈</div>
+                <h3>Empresas por Categoría</h3>
+                <div style="margin-top: 1rem; height: 300px;">
+                    <canvas id="chartCategorias"></canvas>
+                </div>
+                <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem; margin-top: 1rem;" onclick="verDetallesCategorias()">Ver Detalles</button>
+            </div>
+            <div class="card" style="padding: 2rem;">
+                <div class="card-icon">🗺️</div>
+                <h3>Empresas por Municipio</h3>
+                <div style="margin-top: 1rem; height: 300px;">
+                    <canvas id="chartMunicipios"></canvas>
+                </div>
+                <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem; margin-top: 1rem;" onclick="verDetallesMunicipios()">Ver Detalles</button>
+            </div>
+            <div class="card" style="padding: 2rem;">
+                <div class="card-icon">📊</div>
+                <h3>Estado de Empresas</h3>
+                <div style="margin-top: 1rem; height: 300px;">
+                    <canvas id="chartEstados"></canvas>
+                </div>
+                <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem; margin-top: 1rem;" onclick="verDetallesEstados()">Ver Detalles</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Iniciar Sesión</h2>
+                <button class="modal-close" onclick="hideModal('loginModal')">&times;</button>
+            </div>
+            <form class="form-container" style="margin: 0; max-width: 100%;">
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" placeholder="tu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Ingresar</button>
+                <p style="text-align: center; margin-top: 1rem;">
+                    ¿No tienes cuenta? <a href="#" onclick="hideModal('loginModal'); showModal('userRegisterModal')" style="color: var(--primary);">Regístrate</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Registrar Empresa</h2>
+                <button class="modal-close" onclick="hideModal('registerModal')">&times;</button>
+            </div>
+            <form class="form-container" style="margin: 0; max-width: 100%;">
+                <div class="form-group">
+                    <label>Nombre de la Empresa</label>
+                    <input type="text" id="empresaNombre" placeholder="Mi Empresa S.A.S" required>
+                </div>
+                <div class="form-group">
+                    <label>NIT</label>
+                    <input type="text" id="empresaNIT" placeholder="900123456-7" required>
+                </div>
+                <div class="form-group">
+                    <label>Categoría</label>
+                    <select id="empresaCategoria" required>
+                        <option value="">Selecciona una categoría</option>
+                        <option value="1">Turismo</option>
+                        <option value="2">Comercio</option>
+                        <option value="3">Gastronomía</option>
+                        <option value="4">Tecnología</option>
+                        <option value="5">Transporte</option>
+                        <option value="6">Manufactura</option>
+                        <option value="7">Servicios</option>
+                        <option value="8">Salud</option>
+                        <option value="9">Educación</option>
+                        <option value="10">Construcción</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Municipio</label>
+                    <select id="empresaMunicipio" required>
+                        <option value="">Selecciona un municipio</option>
+                        <option value="1">Rionegro</option>
+                        <option value="2">Marinilla</option>
+                        <option value="3">Guarne</option>
+                        <option value="4">La Ceja</option>
+                        <option value="5">El Retiro</option>
+                        <option value="6">El Carmen de Viboral</option>
+                        <option value="7">Envigado</option>
+                        <option value="8">Sabaneta</option>
+                        <option value="9">Itagüí</option>
+                        <option value="10">Medellín</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Dirección</label>
+                    <input type="text" id="empresaDireccion" placeholder="Calle Principal #123" required>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" id="empresaTelefono" placeholder="3001234567" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="empresaEmail" placeholder="contacto@empresa.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Sitio Web (Generado automáticamente)</label>
+                    <input type="url" id="empresaSitioWeb" placeholder="https://miempresa.com" readonly style="background: rgba(0, 0, 0, 0.03); cursor: not-allowed;">
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="empresaDescripcion" rows="3" placeholder="Describe tu empresa..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Registrar Empresa</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Register Modal -->
+    <div class="modal" id="userRegisterModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Registrar Usuario</h2>
+                <button class="modal-close" onclick="hideModal('userRegisterModal')">&times;</button>
+            </div>
+            <form class="form-container" style="margin: 0; max-width: 100%;">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="userNombre" placeholder="Tu nombre completo" required>
+                </div>
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="userEmail" placeholder="tu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" id="userTelefono" placeholder="3001234567" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="userContrasena" placeholder="••••••••" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirmar Contraseña</label>
+                    <input type="password" id="userConfirmContrasena" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Registrar Usuario</button>
+                <p style="text-align: center; margin-top: 1rem;">
+                    ¿Ya tienes cuenta? <a href="#" onclick="hideModal('userRegisterModal'); showModal('loginModal')" style="color: var(--primary);">Inicia Sesión</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Empresa Detalle Modal -->
+    <div class="modal" id="empresaDetalleModal">
+        <div class="modal-content">
+            <!-- Content will be dynamically loaded -->
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:5000/api';
+
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Add event listeners to navigation links
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const sectionId = link.getAttribute('onclick').match(/'([^']+)'/)[1];
+                    showSection(sectionId);
+                });
+            });
+            
+            renderEmpresas();
+        });
+
+        // Modal Functions
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Close modal on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        // API Functions
+        async function fetchEmpresas() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/empresa`);
+                const empresas = await response.json();
+                return empresas;
+            } catch (error) {
+                console.error('Error fetching empresas:', error);
+                return [];
+            }
+        }
+
+        async function renderEmpresas() {
+            const empresas = await fetchEmpresas();
+            const grid = document.getElementById('empresasGrid');
+            
+            if (empresas.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: #666;">No hay empresas registradas</p>';
+                return;
+            }
+
+            grid.innerHTML = empresas.map(empresa => `
+                <div class="card">
+                    <div class="card-icon">🏢</div>
+                    <h3>${empresa.nombre}</h3>
+                    <p><strong>Categoría:</strong> ${empresa.categoria || 'N/A'}</p>
+                    <p><strong>Municipio:</strong> ${empresa.municipio || 'N/A'}</p>
+                    <p><strong>Estado:</strong> ${empresa.estado || 'N/A'} ${empresa.estado === 'aprobado' ? '✅' : '⏳'}</p>
+                    <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem; margin-top: 1rem;" onclick="viewEmpresa(${empresa.idEmpresa})">Ver Detalles</button>
+                </div>
+            `).join('');
+        }
+
+        function viewEmpresa(id) {
+            // Fetch empresa details and show in modal
+            fetch(`${API_BASE_URL}/empresa/${id}`)
+                .then(response => response.json())
+                .then(empresa => {
+                    // Map category and municipality IDs to names
+                    const categorias = {
+                        1: 'Turismo',
+                        2: 'Comercio',
+                        3: 'Gastronomía',
+                        4: 'Tecnología',
+                        5: 'Transporte',
+                        6: 'Manufactura',
+                        7: 'Servicios',
+                        8: 'Salud',
+                        9: 'Educación',
+                        10: 'Construcción'
+                    };
+                    
+                    const municipios = {
+                        1: 'Rionegro',
+                        2: 'Marinilla',
+                        3: 'Guarne',
+                        4: 'La Ceja',
+                        5: 'El Retiro',
+                        6: 'El Carmen de Viboral',
+                        7: 'Envigado',
+                        8: 'Sabaneta',
+                        9: 'Itagüí',
+                        10: 'Medellín'
+                    };
+                    
+                    const categoriaNombre = empresa.categoria?.nombreCategoria || categorias[empresa.categoriaId] || 'N/A';
+                    const municipioNombre = empresa.municipio?.nombre || municipios[empresa.municipioId] || 'N/A';
+                    
+                    const modalContent = document.querySelector('#empresaDetalleModal .modal-content');
+                    modalContent.innerHTML = `
+                        <div class="modal-header">
+                            <h2>Detalles de Empresa</h2>
+                            <button class="modal-close" onclick="hideModal('empresaDetalleModal')">&times;</button>
+                        </div>
+                        <div style="padding: 1rem 0;">
+                            <div class="card" style="margin-bottom: 1rem;">
+                                <div class="card-icon">🏢</div>
+                                <h3>${empresa.nombre}</h3>
+                                <p><strong>NIT:</strong> ${empresa.nit || 'N/A'}</p>
+                                <p><strong>Categoría:</strong> ${categoriaNombre}</p>
+                                <p><strong>Municipio:</strong> ${municipioNombre}</p>
+                                <p><strong>Dirección:</strong> ${empresa.direccion || 'N/A'}</p>
+                                <p><strong>Teléfono:</strong> ${empresa.telefono || 'N/A'}</p>
+                                <p><strong>Email:</strong> ${empresa.email || 'N/A'}</p>
+                                <p><strong>Sitio Web:</strong> ${empresa.sitioWeb || 'N/A'}</p>
+                                <p><strong>Estado:</strong> ${empresa.estado || 'N/A'} ${empresa.estado === 'aprobado' ? '✅' : '⏳'}</p>
+                                <p><strong>Descripción:</strong> ${empresa.descripcion || 'N/A'}</p>
+                            </div>
+                        </div>
+                    `;
+                    showModal('empresaDetalleModal');
+                })
+                .catch(error => {
+                    showNotification('❌ Error al cargar detalles de empresa');
+                    console.error('Error:', error);
+                });
+        }
+
+        // Buscar empresas por municipio
+        async function buscarPorMunicipio() {
+            const municipioId = document.getElementById('geoMunicipio').value;
+            const grid = document.getElementById('geoEmpresasGrid');
+            
+            if (!municipioId) {
+                grid.innerHTML = '<p style="text-align: center; color: #666; grid-column: 1 / -1;">Selecciona un municipio para ver las empresas</p>';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/empresa/municipio/${municipioId}`);
+                const empresas = await response.json();
+                
+                if (empresas.length === 0) {
+                    grid.innerHTML = '<p style="text-align: center; color: #666; grid-column: 1 / -1;">No hay empresas registradas en este municipio</p>';
+                    return;
+                }
+                
+                grid.innerHTML = empresas.map(empresa => `
+                    <div class="card">
+                        <div class="card-icon">🏢</div>
+                        <h3>${empresa.nombre}</h3>
+                        <p><strong>NIT:</strong> ${empresa.nit || 'N/A'}</p>
+                        <p><strong>Dirección:</strong> ${empresa.direccion || 'N/A'}</p>
+                        <p><strong>Teléfono:</strong> ${empresa.telefono || 'N/A'}</p>
+                        <p><strong>Email:</strong> ${empresa.email || 'N/A'}</p>
+                        <p><strong>Estado:</strong> ${empresa.estado || 'N/A'} ${empresa.estado === 'aprobado' ? '✅' : '⏳'}</p>
+                        <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem; margin-top: 1rem;" onclick="viewEmpresa(${empresa.idEmpresa})">Ver Detalles</button>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error fetching empresas por municipio:', error);
+                grid.innerHTML = '<p style="text-align: center; color: #e74c3c; grid-column: 1 / -1;">Error al cargar empresas</p>';
+            }
+        }
+
+        // Update UI when user is logged in
+        function updateLoggedInState(userData) {
+            // Store user data
+            localStorage.setItem('currentUser', JSON.stringify(userData));
+            
+            // Update navbar to show logged in state
+            const loginButton = document.querySelector('.btn-login');
+            const navContainer = document.querySelector('.nav-container');
+            
+            if (loginButton) {
+                // Create user info display
+                const userInfo = document.createElement('div');
+                userInfo.style.cssText = 'display: flex; gap: 1rem; align-items: center;';
+                userInfo.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="font-weight: 600; color: var(--primary);">👤 ${userData.nombre}</span>
+                        <span style="font-size: 0.8rem; background: var(--gradient); color: white; padding: 0.3rem 0.8rem; border-radius: 20px;">${userData.rol}</span>
+                    </div>
+                    <button onclick="logout()" style="background: rgba(255, 0, 0, 0.1); color: #e74c3c; padding: 0.5rem 1rem; border: 1px solid #e74c3c; border-radius: 50px; font-weight: 600; cursor: pointer; transition: all 0.3s;">Cerrar Sesión</button>
+                `;
+                
+                loginButton.replaceWith(userInfo);
+            }
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('currentUser');
+            location.reload();
+        }
+
+        // Show notification
+        function showNotification(message) {
+            // Remove existing notifications
+            const existingNotifications = document.querySelectorAll('[data-notification]');
+            existingNotifications.forEach(notif => notif.remove());
+            
+            const notification = document.createElement('div');
+            notification.setAttribute('data-notification', 'true');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: rgba(46, 125, 50, 0.95);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                padding: 1.5rem 2rem;
+                border-radius: 15px;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+                z-index: 10000;
+                animation: slideInRight 0.5s ease;
+                border: 1px solid rgba(255, 255, 255, 0.3);
+                color: white;
+                font-weight: 600;
+                font-size: 1rem;
+                max-width: 400px;
+                word-wrap: break-word;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'fadeOutRight 0.5s ease';
+                setTimeout(() => notification.remove(), 500);
+            }, 4000);
+        }
+
+        // User notification system
+        let userNotifications = [];
+        
+        function toggleNotifications() {
+            const dropdown = document.getElementById('notificationDropdown');
+            if (dropdown.style.display === 'none') {
+                dropdown.style.display = 'block';
+                dropdown.style.animation = 'slideDown 0.3s ease';
+                renderNotifications();
+            } else {
+                dropdown.style.animation = 'slideUp 0.3s ease';
+                setTimeout(() => {
+                    dropdown.style.display = 'none';
+                }, 300);
+            }
+        }
+        
+        function addNotification(message, type = 'info') {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) return;
+            
+            const notification = {
+                id: Date.now(),
+                message: message,
+                type: type,
+                timestamp: new Date().toLocaleString('es-CO'),
+                read: false
+            };
+            
+            userNotifications.unshift(notification);
+            localStorage.setItem('userNotifications', JSON.stringify(userNotifications));
+            updateNotificationBadge();
+        }
+        
+        function renderNotifications() {
+            const list = document.getElementById('notificationList');
+            const storedNotifications = localStorage.getItem('userNotifications');
+            
+            if (storedNotifications) {
+                userNotifications = JSON.parse(storedNotifications);
+            }
+            
+            if (userNotifications.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: #666; padding: 1rem;">No tienes notificaciones</p>';
+                return;
+            }
+            
+            list.innerHTML = userNotifications.map(notif => `
+                <div style="padding: 1rem; border-bottom: 1px solid #f0f0f0; ${notif.read ? 'opacity: 0.7;' : 'background: rgba(46, 125, 50, 0.05);'}">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                        <span>${notif.type === 'success' ? '✅' : notif.type === 'error' ? '❌' : 'ℹ️'}</span>
+                        <span style="font-weight: 600; font-size: 0.9rem;">${notif.message}</span>
+                    </div>
+                    <p style="font-size: 0.8rem; color: #999; margin: 0;">${notif.timestamp}</p>
+                </div>
+            `).join('');
+            
+            // Mark all as read
+            userNotifications.forEach(notif => notif.read = true);
+            localStorage.setItem('userNotifications', JSON.stringify(userNotifications));
+            updateNotificationBadge();
+        }
+        
+        function updateNotificationBadge() {
+            const badge = document.getElementById('notificationBadge');
+            const count = document.getElementById('notificationCount');
+            const unreadCount = userNotifications.filter(n => !n.read).length;
+            
+            count.textContent = unreadCount;
+            badge.style.display = unreadCount > 0 ? 'flex' : 'none';
+        }
+        
+        function updateLoggedInState(userData) {
+            const loginBtn = document.getElementById('loginBtn');
+            const userMenu = document.getElementById('userMenu');
+            const userName = document.getElementById('userName');
+            const notificationBadge = document.getElementById('notificationBadge');
+            
+            if (userData) {
+                loginBtn.style.display = 'none';
+                userMenu.style.display = 'flex';
+                userName.textContent = userData.nombre;
+                notificationBadge.style.display = 'flex';
+                
+                // Load notifications
+                const storedNotifications = localStorage.getItem('userNotifications');
+                if (storedNotifications) {
+                    userNotifications = JSON.parse(storedNotifications);
+                    updateNotificationBadge();
+                }
+                
+                // Add welcome notification
+                addNotification(`Bienvenido, ${userData.nombre}!`, 'success');
+            } else {
+                loginBtn.style.display = 'block';
+                userMenu.style.display = 'none';
+                notificationBadge.style.display = 'none';
+                userNotifications = [];
+                localStorage.removeItem('userNotifications');
+            }
+        }
+
+        // Add animation keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes fadeOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Auto-generate website URL based on company name
+        document.addEventListener('DOMContentLoaded', () => {
+            const nombreInput = document.getElementById('empresaNombre');
+            const sitioWebInput = document.getElementById('empresaSitioWeb');
+            
+            if (nombreInput && sitioWebInput) {
+                nombreInput.addEventListener('input', function() {
+                    const nombre = this.value;
+                    if (nombre) {
+                        // Generate URL: convert to lowercase, remove special chars, replace spaces with hyphens
+                        const url = nombre
+                            .toLowerCase()
+                            .normalize('NFD')
+                            .replace(/[\u0300-\u036f]/g, '')
+                            .replace(/[^a-z0-9\s-]/g, '')
+                            .trim()
+                            .replace(/\s+/g, '-')
+                            .replace(/-+/g, '-');
+                        
+                        sitioWebInput.value = `https://${url}.com`;
+                    } else {
+                        sitioWebInput.value = '';
+                    }
+                });
+            }
+        });
+
+        // Initialize charts
+        async function initCharts() {
+            try {
+                const empresas = await fetchEmpresas();
+                
+                // Count by category
+                const categoriasCount = {};
+                const categorias = {
+                    1: 'Turismo',
+                    2: 'Comercio',
+                    3: 'Gastronomía',
+                    4: 'Tecnología',
+                    5: 'Transporte',
+                    6: 'Manufactura',
+                    7: 'Servicios',
+                    8: 'Salud',
+                    9: 'Educación',
+                    10: 'Construcción'
+                };
+                
+                empresas.forEach(empresa => {
+                    const catNombre = categorias[empresa.categoriaId] || 'Otro';
+                    categoriasCount[catNombre] = (categoriasCount[catNombre] || 0) + 1;
+                });
+                
+                // Count by municipality
+                const municipiosCount = {};
+                const municipios = {
+                    1: 'Rionegro',
+                    2: 'Marinilla',
+                    3: 'Guarne',
+                    4: 'La Ceja',
+                    5: 'El Retiro',
+                    6: 'El Carmen de Viboral',
+                    7: 'Envigado',
+                    8: 'Sabaneta',
+                    9: 'Itagüí',
+                    10: 'Medellín'
+                };
+                
+                empresas.forEach(empresa => {
+                    const munNombre = municipios[empresa.municipioId] || 'Otro';
+                    municipiosCount[munNombre] = (municipiosCount[munNombre] || 0) + 1;
+                });
+                
+                // Count by state
+                const estadosCount = {};
+                empresas.forEach(empresa => {
+                    const estado = empresa.estado || 'pendiente';
+                    estadosCount[estado] = (estadosCount[estado] || 0) + 1;
+                });
+                
+                // Chart Categorias
+                new Chart(document.getElementById('chartCategorias'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: Object.keys(categoriasCount),
+                        datasets: [{
+                            data: Object.values(categoriasCount),
+                            backgroundColor: [
+                                '#2E7D32', '#1976D2', '#FF6F00', '#7B1FA2', '#C2185B',
+                                '#0097A7', '#43A047', '#F57C00', '#5E35B1', '#D32F2F'
+                            ],
+                            borderWidth: 2,
+                            borderColor: '#fff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+                
+                // Chart Municipios
+                new Chart(document.getElementById('chartMunicipios'), {
+                    type: 'bar',
+                    data: {
+                        labels: Object.keys(municipiosCount),
+                        datasets: [{
+                            label: 'Empresas',
+                            data: Object.values(municipiosCount),
+                            backgroundColor: '#2E7D32',
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+                
+                // Chart Estados
+                new Chart(document.getElementById('chartEstados'), {
+                    type: 'pie',
+                    data: {
+                        labels: Object.keys(estadosCount),
+                        datasets: [{
+                            data: Object.values(estadosCount),
+                            backgroundColor: ['#4CAF50', '#FF9800', '#F44336'],
+                            borderWidth: 2,
+                            borderColor: '#fff'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            } catch (error) {
+                console.error('Error initializing charts:', error);
+            }
+        }
+        
+        // Functions for report details
+        function verDetallesCategorias() {
+            showNotification('📊 Detalle de categorías cargado');
+            showSection('empresas');
+        }
+        
+        function verDetallesMunicipios() {
+            showNotification('🗺️ Detalle de municipios cargado');
+            showSection('geolocalizacion');
+        }
+        
+        function verDetallesEstados() {
+            showNotification('📊 Detalle de estados cargado');
+            showSection('empresas');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderEmpresas();
+            initCharts();
+        });
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                if (form.closest('#loginModal')) {
+                    // Handle login
+                    const email = form.querySelector('input[type="email"]').value;
+                    const password = form.querySelector('input[type="password"]').value;
+                    
+                    try {
+                        const response = await fetch(`${API_BASE_URL}/usuario/login?correo=${email}&contrasena=${password}`, {
+                            method: 'POST'
+                        });
+                        const result = await response.json();
+                        
+                        if (result.mensaje && result.mensaje.includes('Bienvenido')) {
+                            hideModal('loginModal');
+                            
+                            // Update UI to show logged in state
+                            updateLoggedInState(result);
+                            
+                            // Show success message
+                            showNotification('✅ ' + result.mensaje);
+                        } else {
+                            showNotification('❌ ' + (result.mensaje || 'Error al iniciar sesión'));
+                        }
+                    } catch (error) {
+                        showNotification('❌ Error al iniciar sesión');
+                    }
+                }
+                
+                if (form.closest('#registerModal')) {
+                    // Handle empresa registration
+                    const empresaData = {
+                        nombre: document.getElementById('empresaNombre').value,
+                        nit: document.getElementById('empresaNIT').value,
+                        categoriaId: parseInt(document.getElementById('empresaCategoria').value),
+                        municipioId: parseInt(document.getElementById('empresaMunicipio').value),
+                        direccion: document.getElementById('empresaDireccion').value,
+                        telefono: document.getElementById('empresaTelefono').value,
+                        email: document.getElementById('empresaEmail').value,
+                        sitioWeb: document.getElementById('empresaSitioWeb').value,
+                        descripcion: document.getElementById('empresaDescripcion').value,
+                        latitud: 0,
+                        longitud: 0,
+                        estado: "pendiente",
+                        usuarioRegistroId: 0
+                    };
+                    
+                    console.log('Datos a enviar:', empresaData);
+                    
+                    try {
+                        const response = await fetch(`${API_BASE_URL}/empresa`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(empresaData)
+                        });
+                        
+                        console.log('Response status:', response.status);
+                        const result = await response.json();
+                        console.log('Response data:', result);
+                        
+                        if (response.ok) {
+                            hideModal('registerModal');
+                            showNotification('✅ Empresa registrada exitosamente');
+                            form.reset();
+                            renderEmpresas();
+                            
+                            // Add notification to user
+                            addNotification('Tu empresa ha sido registrada exitosamente', 'success');
+                            
+                            // Check if user is logged in, if not, show login modal
+                            const currentUser = localStorage.getItem('currentUser');
+                            if (!currentUser) {
+                                setTimeout(() => {
+                                    showModal('loginModal');
+                                    showNotification('🔐 Inicia sesión para gestionar tu empresa');
+                                }, 1500);
+                            }
+                        } else {
+                            showNotification('❌ ' + (result.mensaje || 'Error al registrar empresa'));
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        showNotification('❌ Error al registrar empresa');
+                    }
+                }
+                
+                if (form.closest('#userRegisterModal')) {
+                    // Handle user registration
+                    const userData = {
+                        nombre: document.getElementById('userNombre').value,
+                        correo: document.getElementById('userEmail').value,
+                        telefono: document.getElementById('userTelefono').value,
+                        contrasena: document.getElementById('userContrasena').value
+                    };
+                    
+                    const confirmContrasena = document.getElementById('userConfirmContrasena').value;
+                    
+                    if (userData.contrasena !== confirmContrasena) {
+                        showNotification('❌ Las contraseñas no coinciden');
+                        return;
+                    }
+                    
+                    console.log('Datos de usuario a enviar:', userData);
+                    
+                    try {
+                        const response = await fetch(`${API_BASE_URL}/usuario/registro?nombre=${encodeURIComponent(userData.nombre)}&correo=${encodeURIComponent(userData.correo)}&telefono=${encodeURIComponent(userData.telefono)}&contrasena=${encodeURIComponent(userData.contrasena)}`, {
+                            method: 'POST'
+                        });
+                        
+                        console.log('Response status:', response.status);
+                        const result = await response.text();
+                        console.log('Response data:', result);
+                        
+                        if (response.ok) {
+                            hideModal('userRegisterModal');
+                            showNotification('✅ Usuario registrado exitosamente');
+                            form.reset();
+                            setTimeout(() => {
+                                showModal('loginModal');
+                                showNotification('🔐 Inicia sesión con tu nueva cuenta');
+                            }, 1500);
+                        } else {
+                            showNotification('❌ ' + (result || 'Error al registrar usuario'));
+                        }
+                    } catch (error) {
+                        console.error('Error:', error);
+                        showNotification('❌ Error al registrar usuario');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

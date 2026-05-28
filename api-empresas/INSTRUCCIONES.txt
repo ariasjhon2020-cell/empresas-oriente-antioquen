@@ -1,0 +1,83 @@
+========================================
+API - Sistema de Registro, Identificación y Geolocalización de Empresas del Oriente Antioqueño
+========================================
+
+INSTRUCCIONES DE INSTALACIÓN Y EJECUCIÓN
+========================================
+
+1. INSTALAR DEPENDENCIAS
+   - Haz doble clic en el archivo: instalar.bat
+   - Espera a que se instalen todas las dependencias
+   - Esto solo se necesita hacer la primera vez
+
+2. INICIAR EL SERVIDOR
+   - Haz doble clic en el archivo: iniciar.bat
+   - El servidor se iniciará en: http://localhost:3000
+   - Verás un mensaje de confirmación en la consola
+
+3. USAR LA API
+   - La API estará disponible para recibir peticiones
+   - Puedes usar Postman, curl, o cualquier cliente HTTP
+   - Revisa el archivo README.md para ver todos los endpoints disponibles
+
+USUARIO ADMINISTRADOR POR DEFECTO
+==================================
+Email: admin@saraitel.com
+Password: admin123
+Rol: director_general
+
+FUNCIONALIDADES IMPLEMENTADAS
+==================================
+✅ Registro e inicio de sesión de usuarios
+✅ Gestión completa de empresas (CRUD)
+✅ Validación de empresas por administradores
+✅ Geolocalización con búsqueda de empresas cercanas
+✅ Búsqueda por categorías y municipios
+✅ Gestión de horarios empresariales
+✅ Gestión de redes sociales
+✅ Gestión de imágenes empresariales
+✅ Generación de reportes (por categoría, municipio, estado)
+✅ Sistema de notificaciones
+✅ Gestión de usuarios con roles y permisos
+✅ Base de datos SQLite automática
+
+ENDPOINTS PRINCIPALES
+==================================
+POST   /api/auth/registro        - Registrar usuario
+POST   /api/auth/login           - Iniciar sesión
+GET    /api/empresas             - Listar empresas
+POST   /api/empresas             - Crear empresa
+GET    /api/categorias           - Listar categorías
+GET    /api/municipios           - Listar municipios
+GET    /api/geolocalizacion/cercanas - Empresas cercanas
+GET    /api/reportes/empresas-por-categoria - Reportes
+
+Para más detalles, consulta el archivo README.md
+
+ROLES DEL SISTEMA
+==================================
+- director_general
+- administrador_principal
+- administrador_empresas
+- coordinador_informacion
+- coordinador_geolocalizacion
+- soporte_tecnico
+- empresa_registrada
+- administrador_empresa
+- empleado_autorizado
+- usuario_visitante
+- cliente_potencial
+- entidad_gubernamental
+- camara_comercio
+- emprendedor
+- inversionista
+
+DATOS INICIALES
+==================================
+Categorías predefinidas:
+- Turismo, Comercio, Gastronomía, Tecnología, Transporte, Manufactura, Servicios, Salud, Educación, Construcción
+
+Municipios predefinidos (Oriente Antioqueño):
+- Rionegro, Marinilla, Guarne, La Ceja, El Retiro, El Carmen de Viboral, Envigado, Sabaneta, Itagüí, Medellín
+
+========================================

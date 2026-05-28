@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../Empresa.Datos/Empresa.Datos.csproj" Id="c41484e8-563f-4a1c-a208-cd96057ec0a5" />
+  <Project Path="../Empresa.Entidades/Empresa.Entidades.csproj" />
+  <Project Path="Empresa.API.csproj" />
+</Solution>
